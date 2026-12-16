@@ -1,0 +1,2 @@
+# vLLM table (eval/vllm, scripts/eval_vllm.sh): Python 3.12
+vllm==0.34.0                    # torch 2.14.0, triton 3.8.0, transformers 5.22.2, flashinfer-python 0.7.3

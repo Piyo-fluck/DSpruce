@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+hf/
+data/
+runs/
+results/
+ext/
+*.pt
+*.safetensors
+*.log

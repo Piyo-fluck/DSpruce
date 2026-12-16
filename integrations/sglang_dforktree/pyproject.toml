@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dspruce-dforktree-plugins"
+version = "1.0.0"
+description = "DSpruce's tree builder in DForkTree's SGLang engine (Qwen3.5, batch 1; DSPRUCE_FC1=1), DForkTree's n-gram path score restored from its paper (dforktree_fix), and DDTree's scores in DForkTree's engine (dforktree_ddtree, DFORK_DDTREE=1)"
+requires-python = ">=3.12,<3.13"
+
+[project.entry-points."sglang.srt.plugins"]
+dspruce_fc1 = "dspruce_fc1:register"
+dforktree_fix = "dforktree_fix:register"
+dforktree_ddtree = "dforktree_ddtree:register"
+
+[tool.setuptools]
+py-modules = ["dspruce_fc1", "dforktree_fix", "dforktree_ddtree"]

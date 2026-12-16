@@ -1,0 +1,4 @@
+# Data regeneration (training/regen.py): the vLLM environment
+vllm==0.34.0
+pyarrow
+wandb                          # optional

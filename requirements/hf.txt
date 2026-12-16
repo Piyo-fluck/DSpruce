@@ -1,0 +1,7 @@
+# HF tables (eval/hf, scripts/eval_hf.sh, scripts/ablation.sh): MFD's HF benchmark environment, Python 3.12
+torch==2.13.0
+triton==3.7.1
+transformers==5.12.1
+flash-linear-attention==0.5.2   # Qwen3.5-4B target
+safetensors==0.8.0
+datasets==5.2.0                 # MFD's dataset loader (eval/dump_mfd_prompts.py)

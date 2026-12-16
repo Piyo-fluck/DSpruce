@@ -1,0 +1,5 @@
+# SGLang tables (eval/sglang, scripts/eval_sglang.sh): SGLang v0.5.22 with MFD's patch, installed by MFD's
+# inference/sglang/install.sh (torch 2.14.1, triton 3.8.0, transformers 5.19.0, flashinfer-python 0.7.1), then
+#   python integrations/sglang/apply_dspruce.py <sglang source root>
+#   pip install -e . ; pip install integrations/sglang_dforktree     (Qwen3.5 rows, with DForkTree installed)
+requests

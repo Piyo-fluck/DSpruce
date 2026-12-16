@@ -1,0 +1,43 @@
+DSpruce
+Copyright 2026 Shiyu Nagao and Akihiro Inokuchi
+
+This repository is licensed under the Apache License, Version 2.0 (LICENSE).  It contains or adapts code from the
+following projects, under their own licenses:
+
+1. DFlash (z-lab), MIT License
+   https://huggingface.co/z-lab/Qwen3-4B-DFlash-b16 (modeling_dflash.py)
+   - dspruce/dflash_model.py is z-lab's modeling_dflash.py, unchanged.
+   - dspruce/zlab_chain.py and dspruce/tree.py copy z-lab's `sample`, `extract_context_feature` and the structure of
+     `DFlashDraftModel.spec_generate`.
+   MIT License text:
+     Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+     documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+     the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+     permit persons to whom the Software is furnished to do so, subject to the following conditions:
+     The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+     the Software.
+     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+     THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+     AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+     TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+     SOFTWARE.
+
+2. Multi-Future Drafting (MFD), Apache License 2.0
+   https://github.com/hhhhhhy5/multi-future-drafting (commit 95040343)
+   - eval/sglang/bench_client.py is MFD's inference/sglang/bench_client.py with two additions (marked in its header).
+   - eval/hf/run_mfd_benchmark.py, eval/dump_mfd_prompts.py and eval/sglang/sglang_table.py run MFD's own benchmark,
+     dataset loader and SGLang launcher, which are not included here.
+   - integrations/sglang/apply_dspruce.py edits files of MFD's patched SGLang tree at install time.
+
+3. SGLang, Apache License 2.0
+   https://github.com/sgl-project/sglang (v0.5.22)
+   - integrations/sglang/apply_dspruce.py edits SGLang source files (as patched by MFD) at install time; no SGLang
+     source is included here.
+
+4. DForkTree, Apache License 2.0
+   https://github.com/Perseus037/DForkTree (commit c0895fc1)
+   - integrations/sglang_dforktree/dforktree_fix.py contains DForkTree's tree_ops.ngram_path_fn as released, with its
+     missing inner function restored; the plugins call DForkTree's engine, which is not included here.
+
+5. DARTree, https://github.com/VILA-Lab/DARTree (commit 5bb3240)
+   - eval/hf/run_mfd_benchmark.py calls DARTree's released evaluation code (not included here) for the DARTree rows.
