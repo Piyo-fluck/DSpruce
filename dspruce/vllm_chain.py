@@ -12,7 +12,7 @@ Only the greedy draft path is supported (draft_sample_method "greedy", the defau
 draft-logits cache would also need the corrected logits, which this patch does not write; install() refuses it.
 vLLM runs the speculator in the engine-core process: run with VLLM_ENABLE_V1_MULTIPROCESSING=0 (eval_vllm.py
 --inproc) so that the patch applied here is the one the engine uses.
-A trained body (train_dflash_rf --train-body) is given to vLLM as a draft directory: export_dflash_body.py.
+A trained body (training/train.py --train-body) is given to vLLM as a draft directory: training/export_body.py.
 DSPRUCE_ZERO_U=1 zeroes U (correction 0): drafts must then equal unpatched DFlash exactly (a plumbing check).
 """
 from __future__ import annotations

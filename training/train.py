@@ -2,7 +2,7 @@
 
   torchrun --nproc_per_node 4 training/train.py --target Qwen/Qwen3-4B --dflash z-lab/Qwen3-4B-DFlash-b16 \
       --data data/regen/qwen3-4b --out runs/qwen3-4b --block-size 32 --gamma 14 --train-body --epochs 2 ...
-(the paper's full commands: scripts/train_*.sh).  By default only the head parameters train; the target and the DFlash body are frozen (the body is not saved, the
+(the paper's full commands: scripts/train.sh).  By default only the head parameters train; the target and the DFlash body are frozen (the body is not saved, the
 checkpoint names its directory).  --train-body also trains the body, initialised from the public checkpoint (fp32
 master weights, bf16 autocast, its own learning rate --body-lr, same schedule; the checkpoint then holds "body").
 Resume from <out>/latest.pt (rerun the same command), deadline stop, epoch checkpoints and epoch_val.jsonl.  Schedule: DFlash's recipe (AdamW, warmup 4 %, cosine to 0, clip 1.0 over all trained weights).

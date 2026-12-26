@@ -26,6 +26,7 @@ Hugging Face Transformers, vLLM and SGLang, and the scripts that produced the pa
 | `dspruce/vllm_chain.py`, `dspruce/vllm_tree*.py`, `dspruce/chain_fused.py` | vLLM 0.34 integration (chain and tree verification, CUDA graphs) |
 | `dspruce/sglang_tree.py`, `integrations/` | SGLang v0.5.22 integration (MFD's tree engine; DForkTree's engine for Qwen3.5) |
 | `training/` | Data regeneration, token cache, joint training, backbone export |
+| `docs/TRAINING.md` | Training on a new target or base drafter: the recipe, checks with reference values, porting notes |
 | `eval/` | Benchmarks of the paper: HF (inside MFD's official benchmark), vLLM, SGLang, ablations |
 | `scripts/` | The commands of the paper's runs |
 | `tools/export_hf_release.py` | Hugging Face release folder of a trained drafter |
@@ -87,7 +88,7 @@ Set the paths in `scripts/common.sh` (or the environment): `HF` (local model cop
 
 | Paper | Command |
 |---|---|
-| Training (Sec. 4.5, Table 10) | `bash scripts/train.sh 4b` (`8b`, `q35`): regeneration, token cache, joint training, export |
+| Training (Sec. 4.5, Table 10) | `bash scripts/train.sh 4b` (`8b`, `q35`): regeneration, token cache, joint training, export (other targets: `docs/TRAINING.md`) |
 | Table 1, Table 6 (HF, Qwen3) | `bash scripts/eval_hf.sh 4b` and `8b` |
 | Table 2 (HF, Qwen3.5-4B, thinking) | `bash scripts/eval_hf.sh q35` |
 | Table 3 (vLLM) | `bash scripts/eval_vllm.sh 4b` and `8b` |
