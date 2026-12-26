@@ -1,5 +1,5 @@
 #!/bin/bash
-# HF tables (paper Tables 1, 2 and 6): every method inside MFD's official HF benchmark (benchmark.py unchanged; DSpruce
+# HF tables (paper Tables 1, 2 and 7): every method inside MFD's official HF benchmark (benchmark.py unchanged; DSpruce
 # and DARTree enter through eval/hf/run_mfd_benchmark.py), the target and all drafters in one process, per prompt the
 # AR baseline and every (drafter, method) back to back.  8 benchmarks, official counts, T = 0 / 1; Qwen3: non-thinking,
 # 2048 new tokens; Qwen3.5-4B: thinking, 4096 new tokens.  Each (benchmark, T) runs as $GPUS prompt shards in parallel.

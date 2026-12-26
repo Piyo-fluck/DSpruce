@@ -1,5 +1,5 @@
 #!/bin/bash
-# Train a DSpruce drafter as in the paper (Sec. 5.1, Table 10): regenerate Open-PerfectBlend with the target, build the
+# Train a DSpruce drafter as in the paper (Sec. 5.1, Table 14): regenerate Open-PerfectBlend with the target, build the
 # token cache, then train the DFlash backbone and the serial head jointly (K = 31, r = 256, M = 128, gamma = 14,
 # 2 epochs, backbone LR 1e-4, head LR 6e-4), and export the backbone for the engines.
 #   bash scripts/train.sh 4b|8b|q35

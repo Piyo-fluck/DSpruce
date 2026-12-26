@@ -1,4 +1,4 @@
-"""The SGLang tables (paper Table 4 / Table 7): MFD's engine protocol (MFD paper Sec. 5.3, Appendices H / I, Table 2,
+"""The SGLang tables (paper Tables 4, 5 and 8-10): MFD's engine protocol (MFD paper Sec. 5.3, Appendices H / I, Table 2,
 Figure 5).  One server per configuration with MFD's launcher (inference/sglang/launch_server.sh: CUDA graphs, radix
 cache off, mem fraction 0.6, max running requests 32) plus --attention-backend flashinfer (MFD's tree mask lives in the
 flashinfer backend; FA3, SGLang's default on H100, verifies trees with a causal mask), and MFD's client

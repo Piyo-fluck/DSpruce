@@ -88,14 +88,15 @@ Set the paths in `scripts/common.sh` (or the environment): `HF` (local model cop
 
 | Paper | Command |
 |---|---|
-| Training (Sec. 4.5, Table 10) | `bash scripts/train.sh 4b` (`8b`, `q35`): regeneration, token cache, joint training, export (other targets: `docs/TRAINING.md`) |
-| Table 1, Table 6 (HF, Qwen3) | `bash scripts/eval_hf.sh 4b` and `8b` |
-| Table 2 (HF, Qwen3.5-4B, thinking) | `bash scripts/eval_hf.sh q35` |
+| Training (Sec. 4.5, Table 14) | `bash scripts/train.sh 4b` (`8b`, `q35`): regeneration, token cache, joint training, export (other targets: `docs/TRAINING.md`) |
+| Table 1, Table 7 (HF, Qwen3) | `bash scripts/eval_hf.sh 4b` and `8b` |
+| Table 2, Table 7 (HF, Qwen3.5-4B, thinking) | `bash scripts/eval_hf.sh q35` |
 | Table 3 (vLLM) | `bash scripts/eval_vllm.sh 4b` and `8b` |
-| Table 4, Table 7 (SGLang) | `bash scripts/eval_sglang.sh qwen3`, `bash scripts/eval_sglang.sh qwen35` |
-| Table 5(a), Figure 3(a) | `bash scripts/ablation.sh components` |
-| Figure 3(b), shortlist size | `bash scripts/ablation.sh shape`, `bash scripts/ablation.sh shortlist` |
-| Table 9, Figure 3(c) | `bash scripts/ablation.sh vocab`, `bash scripts/ablation.sh vllm_builder` |
+| Tables 4, 8, 9, Figure 3(d) (SGLang, Qwen3) | `bash scripts/eval_sglang.sh qwen3` |
+| Tables 5, 10 (SGLang, Qwen3.5-4B) | `bash scripts/eval_sglang.sh qwen35` |
+| Table 6(a), Figure 3(a) | `bash scripts/ablation.sh components` |
+| Figure 3(b), Table 13 | `bash scripts/ablation.sh shape`, `bash scripts/ablation.sh shortlist` |
+| Table 12, Figure 3(c) | `bash scripts/ablation.sh vocab`, `bash scripts/ablation.sh vllm_builder` |
 
 Protocols: the HF rows run inside MFD's `benchmark.py` (unchanged; DSpruce and DARTree enter through
 `eval/hf/run_mfd_benchmark.py`), with the AR baseline and every method on the same prompts in one process; vLLM follows

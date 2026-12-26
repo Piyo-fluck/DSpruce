@@ -1,5 +1,5 @@
 #!/bin/bash
-# SGLang tables (paper Tables 4 and 7): SGLang v0.5.22 with MFD's patch (MFD's inference/sglang/install.sh) and DSpruce's
+# SGLang tables (paper Tables 4, 5 and 8-10): SGLang v0.5.22 with MFD's patch (MFD's inference/sglang/install.sh) and DSpruce's
 # integration (python integrations/sglang/apply_dspruce.py <sglang source>; for Qwen3.5 also
 # pip install integrations/sglang_dforktree and DForkTree), MFD's launcher and client, --attention-backend flashinfer.
 #   bash scripts/eval_sglang.sh qwen3      Qwen3-4B / 8B: batch 1 (bf16, T = 0 / 1) and the closed-loop sweep

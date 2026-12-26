@@ -248,7 +248,7 @@ def install(ckpt_path, beam=4, budget=31, k_draft=15):
                 fb = FusedTreeBuilder(self._ccr, K, V, dev, beam, budget)
                 # tree builder 4 / 5 read the bf16 logits themselves (5: two passes over them, no float32 copy of the
                 # [K, V] logits; the vLLM table); the other builders take float32.  DSPRUCE_TREE_F32=1: float32 logits
-                # for every version (the builder-version comparison of Table 9)
+                # for every version (the builder-version comparison of Table 12)
                 f32 = (os.environ.get("DSPRUCE_BEAM_IMPL", "3") not in ("4", "5")
                        or os.environ.get("DSPRUCE_TREE_F32", "0") == "1")
                 TREE["build_fused"] = lambda rf, h, base, first, bm, bg: fb.build(h, base.float() if f32 else base, first)

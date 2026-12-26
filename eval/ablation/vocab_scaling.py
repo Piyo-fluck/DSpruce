@@ -1,4 +1,4 @@
-"""Vocabulary-size scaling (paper Table 9 left / Figure 3c): per-round time of the serial drafting part vs the
+"""Vocabulary-size scaling (paper Table 12 left / Figure 3c): per-round time of the serial drafting part vs the
 vocabulary size V, K = 31 (block 32), d = 2560, r = 256, M = 128, one request, random weights, CUDA graphs replayed (microseconds per round).  The base
 logits [K, V] are an input (the body's output), not timed.  Rows:
   argmax      plain argmax of the K base-logit rows (no serial head), reference

@@ -1,15 +1,15 @@
 #!/bin/bash
-# Ablations on Qwen3-4B (paper Table 5, Figure 3, Tables 8-9), in MFD's HF benchmark with the Qwen3 HF protocol of
+# Ablations on Qwen3-4B (paper Table 6(a), Figure 3, Tables 12-13), in MFD's HF benchmark with the Qwen3 HF protocol of
 # eval_hf.sh (no thinking, 2048 new tokens, tree kernel version 3).  The rows of one group share one AR baseline.
-#   bash scripts/ablation.sh components    Table 5(a): body-only chain and marginal trees (head off), the trained body in
+#   bash scripts/ablation.sh components    Table 6(a): body-only chain and marginal trees (head off), the trained body in
 #                                          MFD's DDTree code; with K15_JOINT / K15_HEAD (K = 15 drafters, block 16) also
 #                                          their chain and 128-node tree.  Full prompt sets, T = 0 / 1.
-#   bash scripts/ablation.sh shape         Figure 3(b) / Appendix D: beam 4 / 8 / 16 x budget 16 / 64 / 128 / 256
-#   bash scripts/ablation.sh shortlist     shortlist size M = 128 / 64 / 32 / 16 at inference, with and without the
-#                                          off-shortlist candidate (notail), 256 nodes; plus (T = 0) the HF decoder
-#                                          stages: host loop, pipe8, pipef8 (pipeg8 = the M = 128 row)
-#   bash scripts/ablation.sh vocab         Table 9 (left) / Figure 3(c): serial-step time vs vocabulary size
-#   bash scripts/ablation.sh vllm_builder  Table 9 (right): the vLLM tree kernel versions 1 / 3 / 4 / 5 (64 prompts, T = 0)
+#   bash scripts/ablation.sh shape         Figure 3(b) / Table 13 (left): beam 4 / 8 / 16 x budget 16 / 64 / 128 / 256
+#   bash scripts/ablation.sh shortlist     Table 13 (right): shortlist size M = 128 / 64 / 32 / 16 at inference, with
+#                                          and without the off-shortlist candidate (notail), 256 nodes; plus (T = 0)
+#                                          the HF decoder stages: host loop, pipe8, pipef8 (pipeg8 = the M = 128 row)
+#   bash scripts/ablation.sh vocab         Table 12 (left) / Figure 3(c): serial-step time vs vocabulary size
+#   bash scripts/ablation.sh vllm_builder  Table 12 (right): the vLLM tree kernel versions 1 / 3 / 4 / 5 (64 prompts, T = 0)
 # shape / shortlist use the first 64 prompts of each benchmark's seed-0 selection (MT-Bench 32, AIME25 all 30).
 set -euo pipefail
 source "$(dirname "$0")/common.sh"
